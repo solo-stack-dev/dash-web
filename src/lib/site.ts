@@ -9,9 +9,6 @@ export const CONTACT_EMAIL = 'business@solo-stack.dev';
 
 export const PUBLISHER = 'Peter Ruß';
 
-/** Developer brand, linked in the footer */
-export const STUDIO = { name: 'Solo Stack', url: 'https://solo-stack.dev' } as const;
-
 /**
  * Store listings. `null` until the game is live: the badges then render as "coming soon" without a link.
  * Google Play: https://play.google.com/store/apps/details?id=com.dashnut.game (package `com.dashnut.game`)

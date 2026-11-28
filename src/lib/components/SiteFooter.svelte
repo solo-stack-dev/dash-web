@@ -1,12 +1,12 @@
 <!--
 	@component
-	Footer: legal, support and contact links (reachable from every page, as the stores and § 5 DDG require), studio credit, copyright.
+	Footer: legal, support and contact links (reachable from every page, as the stores and § 5 DDG require), copyright.
 -->
 <script lang="ts">
 	import appIcon from '#lib/assets/app-icon.webp?w=96;192&enhanced';
 	import { m } from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
-	import { COPYRIGHT_YEAR, GAME_NAME, STUDIO } from '#lib/site.ts';
+	import { COPYRIGHT_YEAR, GAME_NAME } from '#lib/site.ts';
 
 	const href = (path: string) => localizeHref(path);
 </script>
@@ -15,13 +15,7 @@
 	<div class="container-page flex flex-col gap-8 py-12 sm:flex-row sm:items-center sm:justify-between">
 		<div class="flex items-center gap-3">
 			<enhanced:img src={appIcon} alt="" sizes="44px" class="size-11 rounded-xl ring-1 ring-gold/30" />
-			<div>
-				<p class="font-display text-2xl leading-none">{GAME_NAME}</p>
-				<p class="mt-1 text-sm text-dust">
-					{m.site_footer_made_by()}
-					<a href={STUDIO.url} class="font-bold text-parchment underline decoration-amber/60 underline-offset-4 hover:decoration-amber">{STUDIO.name}</a>
-				</p>
-			</div>
+			<p class="font-display text-2xl leading-none">{GAME_NAME}</p>
 		</div>
 
 		<nav class="flex flex-wrap gap-x-6 gap-y-2 font-bold text-parchment">

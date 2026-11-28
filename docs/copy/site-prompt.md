@@ -20,7 +20,6 @@ Site wide
 - site_footer_support: footer link to support (1 word)
 - site_footer_privacy: footer link and page title of the privacy policy (German must be "Datenschutz"; English "Privacy Policy")
 - site_footer_imprint: footer link and page title of the legal notice (German must be "Impressum"; English "Imprint")
-- site_footer_made_by: footer words before the link "Solo Stack", e.g. "A game by" (3 words)
 - site_footer_copyright: copyright line, must contain the placeholder {year} and the name Peter Ruß, e.g. "© {year} Peter Ruß"
 - store_badge_coming_soon: small label on the store badges while the game is not released (2 words)
 - store_badge_google_play_label: accessible label "Dashnut on Google Play, coming soon" (8 words)
