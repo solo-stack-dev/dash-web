@@ -129,7 +129,7 @@ When you download Dashnut, the respective store processes data such as your acco
 
 If you leave a rating or review in a store, or private feedback as a tester, I see the displayed name, rating, text and time. Google Play may also show device and app details with it, including device model, Android version, app version and language. I use this information to respond to feedback, fix errors and improve the game. The legal basis is Article 6(1)(f) GDPR, based on my legitimate interest in responding to feedback and maintaining and improving the game. The store’s rules govern storage and publication. I keep my own copies only as long as needed for these purposes.
 
-Apart from this feedback, the purchase order information described in section 4 and the data needed to manage test access, about which testers are informed separately, I receive no data from the stores that identifies you personally.
+Apart from this feedback and the purchase order information described in section 4, I receive no data from the stores that identifies you personally.
 
 If you have allowed it in your device or store settings, Google or Apple may provide aggregated statistics and crash or performance reports that do not identify you. I use these only to fix errors and improve the game. The legal basis, to the extent personal data is processed for this purpose, is Article 6(1)(f) GDPR, based on my legitimate interest in a reliable, functioning game.
 
@@ -193,7 +193,7 @@ When you submit the form, Cloudflare Workers processes the submitted fields. Clo
 
 Cloudflare Email Routing then forwards incoming mail to my existing Gmail mailbox. The same routing applies to messages sent directly to my email address. Email Sending delivers form submissions; Email Routing forwards incoming mail to Gmail.
 
-Cloudflare processes form transmission and email delivery on my behalf under the agreement described in section 6. Gmail is provided by Google Ireland Limited, whose details appear in section 4. Google may process email data in the USA, with the EU–US Data Privacy Framework or standard contractual clauses as transfer safeguards. See the [Google Privacy Policy](https://policies.google.com/privacy).
+Cloudflare processes form transmission and email delivery on my behalf under the agreement described in section 6. My Gmail account is provided by Google Ireland Limited, whose details appear in section 4. Google processes mailbox data as an independent controller under its own terms and the [Google Privacy Policy](https://policies.google.com/privacy) and may also process it in the USA. Information about the safeguards is available in [Google’s international data transfer frameworks](https://policies.google.com/privacy/frameworks).
 
 I use no separate contact database.
 

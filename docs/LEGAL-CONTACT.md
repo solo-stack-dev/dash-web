@@ -39,6 +39,12 @@ Sources for the copy prompts:
 
 No fixed mailbox or Turnstile-signal retention duration was verified; there the policy gives purpose-based retention criteria and applicable legal obligations rather than inventing a day count or promising immediate deletion.
 
+## Mailbox (decided 29 Nov 2026)
+
+The inbox behind the contact address is the owner's ordinary personal Gmail account, not Google Workspace. There is no data processing agreement and there are no standard contractual clauses with Google for it, so the policies describe Google as an independent controller under its own terms and link Google's privacy policy and its [transfer frameworks](https://policies.google.com/privacy/frameworks); they claim neither an agreement nor its absence. If the owner moves the mailbox to Google Workspace later, change this passage in both policies to processor wording (Workspace data processing terms).
+
+Testers get no separate privacy notice (owner decision, 29 Nov 2026): the policies must not say that testers are informed separately.
+
 ## Privacy review fixes (29 Nov 2026)
 
 - The contact page no longer preconnects to `challenges.cloudflare.com`: nothing reaches Turnstile before the first touch of the form, as the policy says.

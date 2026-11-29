@@ -129,7 +129,7 @@ Wenn du Dashnut herunterlädst, verarbeitet der jeweilige Store Daten wie deine 
 
 Wenn du in einem Store eine Bewertung oder Rezension hinterlässt oder als Tester privates Feedback gibst, sehe ich den angezeigten Namen, die Bewertung, den Text und den Zeitpunkt. Google Play kann dazu auch Geräte- und App-Details anzeigen, darunter Gerätemodell, Android-Version, App-Version und Sprache. Ich verwende diese Informationen, um auf Feedback zu reagieren, Fehler zu beheben und das Spiel zu verbessern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, gestützt auf mein berechtigtes Interesse, auf Feedback zu reagieren und das Spiel zu pflegen und zu verbessern. Für die Speicherung und Veröffentlichung gelten die Regeln des Stores. Eigene Kopien bewahre ich nur so lange auf, wie es für diese Zwecke erforderlich ist.
 
-Abgesehen von diesem Feedback, den in Abschnitt 4 beschriebenen Bestellinformationen und den zur Verwaltung des Testzugangs erforderlichen Daten, über die Tester gesondert informiert werden, erhalte ich von den Stores keine Daten, die dich persönlich identifizieren.
+Abgesehen von diesem Feedback und den in Abschnitt 4 beschriebenen Bestellinformationen erhalte ich von den Stores keine Daten, die dich persönlich identifizieren.
 
 Wenn du dies in deinen Geräte- oder Store-Einstellungen erlaubt hast, können Google oder Apple zusammengefasste Statistiken sowie Absturz- oder Leistungsberichte bereitstellen, die dich nicht identifizieren. Ich verwende diese ausschließlich, um Fehler zu beheben und das Spiel zu verbessern. Soweit dabei personenbezogene Daten verarbeitet werden, ist die Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO, gestützt auf mein berechtigtes Interesse an einem zuverlässigen, funktionierenden Spiel.
 
@@ -193,7 +193,7 @@ Wenn du das Formular absendest, verarbeitet Cloudflare Workers die übermittelte
 
 Cloudflare Email Routing leitet eingehende E-Mails anschließend an mein bestehendes Gmail-Postfach weiter. Dieselbe Weiterleitung gilt für Nachrichten, die direkt an meine E-Mail-Adresse gesendet werden. Email Sending stellt Formulareinsendungen zu. Email Routing leitet eingehende E-Mails an Gmail weiter.
 
-Cloudflare verarbeitet die Formularübermittlung und E-Mail-Zustellung in meinem Auftrag auf Grundlage der in Abschnitt 6 beschriebenen Vereinbarung. Gmail wird von Google Ireland Limited bereitgestellt, deren Angaben in Abschnitt 4 stehen. Google kann E-Mail-Daten in den USA verarbeiten. Als Garantien für die Übermittlung dienen das EU-US Data Privacy Framework oder Standardvertragsklauseln. Siehe die [Google-Datenschutzerklärung](https://policies.google.com/privacy).
+Cloudflare verarbeitet die Formularübermittlung und E-Mail-Zustellung in meinem Auftrag auf Grundlage der in Abschnitt 6 beschriebenen Vereinbarung. Mein Gmail-Konto wird von Google Ireland Limited bereitgestellt, deren Angaben in Abschnitt 4 stehen. Google verarbeitet Postfachdaten als eigenständiger Verantwortlicher nach seinen eigenen Bedingungen und der [Google-Datenschutzerklärung](https://policies.google.com/privacy) und kann sie auch in den USA verarbeiten. Informationen zu den Garantien findest du in [Googles Rahmenbedingungen für internationale Datenübermittlungen](https://policies.google.com/privacy/frameworks).
 
 Ich verwende keine separate Kontaktdatenbank.
 
