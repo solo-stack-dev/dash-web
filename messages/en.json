@@ -88,7 +88,7 @@
 	"faq_offline_q": "Do I need an internet connection?",
 	"faq_offline_a": "No. Play offline without an account, including the full game once bought. You only need a connection to buy or restore the full game.",
 	"faq_privacy_q": "What data does the game collect?",
-	"faq_privacy_a": "Dashnut sends no game data to the developer. Game data and full game unlock status are stored locally on your device. On Android, the Google Play billing library can send technical diagnostics to Google. When you buy the full game, the developer receives order information from Google, but no payment details. See the privacy policy for details.",
+	"faq_privacy_a": "Dashnut sends no game data to the developer. Game data and full game unlock status are stored locally on your device. On Android, the Google Play billing library can send technical diagnostics to Google when the purchase feature is used. When you buy the full game, the developer receives order information from Google, but no payment details. See the privacy policy for details.",
 	"error_title": "Dashnut: Error {status}",
 	"error_not_found_heading": "This squirrel took a wrong turn",
 	"error_not_found_text": "This page isn't here, so head back to Dashnut's homepage.",

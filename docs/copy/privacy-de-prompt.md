@@ -20,4 +20,4 @@ Veröffentlichte deutsche Fassung:
 
 {{PRIVACY_DE}}
 
-Preserve every billing diagnostics category, startup/foreground timing, Google independent controller role, conditional purposes, no developer receipt, and the distinction between local gameplay data and Google billing transmissions. Do not introduce blanket no-collection claims.
+Preserve every billing diagnostics category, the conditions under which the billing library starts, the legal basis and right to object, Google independent controller role, conditional purposes, no developer receipt, and the distinction between local gameplay data and Google billing transmissions. Do not introduce blanket no-collection claims.

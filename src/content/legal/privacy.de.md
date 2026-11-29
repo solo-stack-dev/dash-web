@@ -6,7 +6,7 @@ Diese Datenschutzerklärung gilt für Dashnut, das Handyspiel für Android über
 
 Du kannst ohne Konto offline spielen. Fortschritt, Rekorde, Wiederholungen deiner persönlichen Bestläufe, Einstellungen und der Freischaltstatus der Vollversion werden auf deinem Gerät gespeichert. Die App übermittelt mir keine personenbezogenen Daten oder Spieldaten, und ich betreibe keinen Server für die App.
 
-Unter Android wickelt Google Play den optionalen Kauf der Vollversion ab. Die Google Play Billing Library sendet außerdem technische Abrechnungsdiagnosedaten an Google, auch wenn sie beim App-Start oder bei deiner Rückkehr zur App eine Verbindung herstellt. Ich erhalte diese Diagnosedaten nicht. Google stellt mir als Verkäufer gesondert Bestellinformationen zur Verfügung.
+Unter Android wickelt Google Play den optionalen Kauf der Vollversion ab. Die Google Play Billing Library kann außerdem technische Abrechnungsdiagnosedaten an Google senden, wenn sie wie in Abschnitt 4 beschrieben gestartet wird. Ich erhalte diese Diagnosedaten nicht. Google stellt mir als Verkäufer gesondert Bestellinformationen zur Verfügung.
 
 Die Website verarbeitet technische Verbindungsdaten, um ihre Seiten bereitzustellen und zu schützen. Wenn du mich kontaktierst, verarbeite ich deine Nachricht, um dein Anliegen zu bearbeiten. Das Kontaktformular verwendet Cloudflare Turnstile zum Schutz vor Spam. Turnstile wird geladen, sobald du mit dem Formular interagierst oder es absendest.
 
@@ -60,7 +60,7 @@ Die Android-App deklariert folgende Berechtigungen für Gerätefunktionen:
 * *Internetzugriff*, für die Abrechnung über Google Play und deren technische Diagnosedaten.
 * *Zugriff auf den Netzwerkstatus*, für die Abrechnung über Google Play und deren technische Diagnosedaten.
 
-Die Google Play Billing Library fügt die letzten drei Berechtigungen hinzu.
+Die Google Play Billing Library und ihre Abhängigkeiten fügen die letzten drei Berechtigungen hinzu.
 
 Eine AndroidX-Bibliothek fügt außerdem automatisch eine technische Berechtigung für interne App-Nachrichten hinzu, die andere Apps daran hindert, solche Nachrichten an die App zu senden, und keinen Zugriff auf Daten oder Gerätefunktionen gewährt.
 
@@ -78,35 +78,41 @@ Dashnut ist ein kostenloser Download mit einem optionalen einmaligen Kauf namens
 
 Kauf und Bezahlung erfolgen vollständig über Google Play, betrieben von Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google ist für dein Google-Konto, deine Zahlungsmethode und den Kauf selbst eigenständiger Verantwortlicher nach seinen eigenen Bedingungen und der [Google-Datenschutzerklärung](https://policies.google.com/privacy).
 
-Die App verwendet die Google Play Billing Library, um den Kauf anzubieten und zu prüfen. Wenn die App startet oder in den Vordergrund zurückkehrt und wenn du kaufst oder „Käufe wiederherstellen“ auswählst, fragt sie Google Play auf dem Gerät nach Produktdetails und Preis sowie danach, ob dein Google-Konto die Vollversion besitzt. Außerdem bestätigt sie einen neuen Kauf gegenüber Google Play mit dem von Google ausgestellten Kauftoken.
+Die App verwendet die Google Play Billing Library, um den Kauf anzubieten und zu prüfen. Sie startet die Bibliothek, wenn du das Angebot für die Vollversion öffnest, kaufst oder „Käufe wiederherstellen“ auswählst. Wenn eine Freischaltung oder ein noch nicht abgeschlossener Kauf auf deinem Gerät gespeichert ist, startet sie die Bibliothek außerdem beim App-Start und bei deiner Rückkehr zur App, um ausstehende Käufe abzuschließen und Erstattungen zu erkennen. Wenn du das Angebot nie öffnest und nichts gekauft hast, startet die Bibliothek nicht. Wenn die Bibliothek ausgeführt wird, fragt die App Google Play auf dem Gerät nach Produktdetails und Preis sowie danach, ob dein Google-Konto die Vollversion besitzt. Außerdem bestätigt sie einen abgeschlossenen Kauf gegenüber Google Play mit dem von Google ausgestellten Kauftoken.
 
 Dieser Austausch findet zwischen der App und Google Play statt. Ich erhalte die dabei ausgetauschten Daten nicht. Rechtsgrundlage für die Bereitstellung und Prüfung der gekauften Inhalte ist Art. 6 Abs. 1 lit. b DSGVO. Erforderliche Gerätezugriffe für die Kauffunktion beruhen auf § 25 Abs. 2 Nr. 2 TDDDG.
+
+Der Kauf ist freiwillig. Ohne die für den Kauf und die Überprüfung erforderliche Verarbeitung kann die Vollversion nicht gekauft oder wiederhergestellt werden.
 
 Eine Internetverbindung ist nur erforderlich, um die Vollversion zu kaufen oder wiederherzustellen. Ohne Verbindung funktioniert das Spiel weiterhin, und eine bestehende Freischaltung bleibt gültig. Die Freischaltung wird nur entfernt, wenn Google Play meldet, dass der Kauf nicht mehr besteht, beispielsweise nach einer Erstattung.
 
 ### An Google übermittelte Abrechnungsdiagnosedaten
 
-Die Google Play Billing Library 9.1.0 verfügt über eine eigene Diagnoseprotokollierung. Über Google datatransport sendet sie folgende Daten an Google:
+Die Google Play Billing Library 9.1.0 verfügt über eine eigene Diagnoseprotokollierung zur Nutzung der Abrechnungsschnittstelle, zu erfolgreichen Aufrufen, Fehlern und Problemen bei der Verbindung zum Dienst. Diese Diagnosedaten können immer dann anfallen, wenn die Bibliothek in den oben beschriebenen Fällen ausgeführt wird, nicht nur während eines Kaufs, und auch später übermittelt werden.
 
-* Ergebnisse und Fehler von Abrechnungsaufrufen sowie Probleme bei der Verbindung zum Dienst.
+Dabei geht es um folgende Daten:
+
+* IP-Adresse, die zwangsläufig an jeder Übermittlung beteiligt ist.
 * Gerätemodell und Hersteller.
-* Android-Version und Build.
+* Android-Version und Build, Build-Fingerabdruck sowie technische Produkt- und Hardwarebezeichnungen des Geräts.
 * App-Version.
 * Sprach- und Ländereinstellung.
 * Zeitzone.
 * Netzwerktyp und Mobilfunkanbieterkennung, bekannt als MCC/MNC.
 
-Diese Diagnosedaten können immer dann übermittelt werden, wenn die Bibliothek ausgeführt wird, auch wenn sie beim App-Start oder bei der Rückkehr der App in den Vordergrund eine Verbindung herstellt. Die Übermittlung ist nicht auf Kaufversuche beschränkt. Die Diagnosedaten enthalten keine Standortdaten, Kontakte, Werbe-ID oder Spieldaten.
+Dashnut gibt keine Standortdaten, Kontakte, Werbe-ID oder Spieldaten an die Bibliothek weiter.
 
-Ich erhalte diese Diagnosedaten nicht. Google verarbeitet sie als eigenständiger Verantwortlicher nach seinen eigenen Bedingungen und seiner Datenschutzerklärung. Google kann sie verwenden, um seinen Abrechnungsdienst zu betreiben, Fehler zu beheben und den Dienst zu verbessern. Für die Speicherdauer und deine Rechte hinsichtlich dieser Verarbeitung gelten die eigenen Regelungen von Google.
+Ich erhalte diese Diagnosedaten nicht. Google verarbeitet sie für eigene Zwecke als eigenständiger Verantwortlicher nach der [Google-Datenschutzerklärung](https://policies.google.com/privacy). Als Zwecke nennt Google die Verbesserung der Bibliothek und die Unterstützung bei Fehlern. Daten können in die USA übermittelt werden. Informationen zu den Garantien findest du in [Googles Rahmenbedingungen für internationale Datenübermittlungen](https://policies.google.com/privacy/frameworks). Für die Speicherdauer und deine Rechte hinsichtlich dieser Verarbeitung gelten die eigenen Regelungen von Google.
 
-Die oben beschriebene Rechtsgrundlage für Gerätezugriffe im Rahmen der Kauffunktion stellt keine pauschale Ausnahme für Googles eigenständige Verarbeitung von Diagnosedaten dar.
+Soweit ich für die Erhebung und Übermittlung verantwortlich bin, die durch die Einbindung der Bibliothek ausgelöst werden, ist die Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO, gestützt auf mein berechtigtes Interesse, eine zuverlässige Kauffunktion über Google Play anzubieten. § 25 Abs. 2 Nr. 2 TDDDG gilt für Gerätezugriffe, die für die von dir gewünschte Kauffunktion unbedingt erforderlich sind. Daraus ergibt sich keine pauschale Ausnahme für sämtliche Gerätezugriffe zu Diagnosezwecken.
+
+Mir ist keine von Google dokumentierte Möglichkeit bekannt, diese Diagnosedaten gesondert abzuschalten. Du kannst einer Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO wie in Abschnitt 8 beschrieben widersprechen.
 
 ### Mir zugängliche Bestellinformationen
 
 Ich erhalte weder deine Zahlungsdetails noch das Passwort deines Google-Kontos.
 
-Google stellt mir als Verkäufer über die Google Play Console Bestellinformationen zur Verfügung. Dazu gehören beispielsweise Bestellnummer, Datum, Produkt, Preis, Steuern und Gebühren, Bestellstatus sowie das für steuerliche Zwecke erforderliche Land oder die Region des Käufers. Google ermöglicht mir außerdem, eine Bestellung anhand ihrer Bestellnummer oder der E-Mail-Adresse des Käufers nachzuschlagen, beispielsweise bei einer Erstattung oder Supportanfrage. Google bestimmt nach seinen eigenen Bedingungen, welche Bestellinformationen es bereitstellt.
+Google stellt mir als Verkäufer über die Google Play Console Bestellinformationen zur Verfügung. Dazu gehören beispielsweise Bestellnummer, Datum, Produkt, Preis, Steuern und Gebühren, Bestellstatus sowie das für steuerliche Zwecke erforderliche Land oder die Region des Käufers. Googles Berichte können außerdem das Bundesland oder die Region, die Stadt und die Postleitzahl des Käufers enthalten. Google ermöglicht mir außerdem, eine Bestellung anhand ihrer Bestellnummer oder der E-Mail-Adresse des Käufers nachzuschlagen, beispielsweise bei einer Erstattung oder Supportanfrage. Google bestimmt nach seinen eigenen Bedingungen, welche Bestellinformationen es bereitstellt.
 
 Ich verwende diese Informationen ausschließlich zur Abwicklung des Verkaufs, für Erstattungen, Supportanfragen und die Buchführung. Rechtsgrundlage für die Abwicklung des Verkaufs und damit zusammenhängender Anfragen ist Art. 6 Abs. 1 lit. b DSGVO. Soweit steuer- oder handelsrechtliche Vorschriften eine Aufbewahrung verlangen, ist Art. 6 Abs. 1 lit. c DSGVO die Rechtsgrundlage. Ich bewahre die Informationen für die jeweils geltende gesetzliche Aufbewahrungsfrist und ansonsten nur so lange auf, wie es für diese Zwecke erforderlich ist.
 
@@ -121,7 +127,9 @@ Wenn du Dashnut herunterlädst, verarbeitet der jeweilige Store Daten wie deine 
 * *Google Play:* Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Siehe die [Google-Datenschutzerklärung](https://policies.google.com/privacy).
 * *App Store:* Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland. Siehe die [Apple-Datenschutzerklärung](https://www.apple.com/legal/privacy/).
 
-Abgesehen von den in Abschnitt 4 beschriebenen Bestellinformationen erhalte ich von den Stores keine Daten, die dich persönlich identifizieren.
+Wenn du in einem Store eine Bewertung oder Rezension hinterlässt oder als Tester privates Feedback gibst, sehe ich den angezeigten Namen, die Bewertung, den Text und den Zeitpunkt. Google Play kann dazu auch Geräte- und App-Details anzeigen, darunter Gerätemodell, Android-Version, App-Version und Sprache. Ich verwende diese Informationen, um auf Feedback zu reagieren, Fehler zu beheben und das Spiel zu verbessern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, gestützt auf mein berechtigtes Interesse, auf Feedback zu reagieren und das Spiel zu pflegen und zu verbessern. Für die Speicherung und Veröffentlichung gelten die Regeln des Stores. Eigene Kopien bewahre ich nur so lange auf, wie es für diese Zwecke erforderlich ist.
+
+Abgesehen von diesem Feedback, den in Abschnitt 4 beschriebenen Bestellinformationen und den zur Verwaltung des Testzugangs erforderlichen Daten, über die Tester gesondert informiert werden, erhalte ich von den Stores keine Daten, die dich persönlich identifizieren.
 
 Wenn du dies in deinen Geräte- oder Store-Einstellungen erlaubt hast, können Google oder Apple zusammengefasste Statistiken sowie Absturz- oder Leistungsberichte bereitstellen, die dich nicht identifizieren. Ich verwende diese ausschließlich, um Fehler zu beheben und das Spiel zu verbessern. Soweit dabei personenbezogene Daten verarbeitet werden, ist die Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO, gestützt auf mein berechtigtes Interesse an einem zuverlässigen, funktionierenden Spiel.
 
@@ -245,7 +253,7 @@ Die automatisierte Spamprüfung durch Turnstile kann das Absenden eines Formular
 
 ### Kinder
 
-Die App übermittelt mir keine personenbezogenen Daten, auch keine personenbezogenen Daten von Kindern. Die Google Play Billing Library sendet dennoch die in Abschnitt 4 beschriebenen technischen Abrechnungsdiagnosedaten an Google.
+Die App übermittelt mir keine personenbezogenen Daten, auch keine personenbezogenen Daten von Kindern. Wenn die Google Play Billing Library wie in Abschnitt 4 beschrieben gestartet wird, kann sie technische Abrechnungsdiagnosedaten an Google senden.
 
 Käufe unter Android werden über Google Play abgewickelt. Dabei gelten die Familien- und Jugendschutzeinstellungen von Google Play, etwa die Kaufgenehmigung.
 

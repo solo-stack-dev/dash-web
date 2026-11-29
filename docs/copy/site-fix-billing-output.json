@@ -1,0 +1,8 @@
+{
+	"en": {
+		"faq_privacy_a": "Dashnut sends no game data to the developer. Game data and full game unlock status are stored locally on your device. On Android, the Google Play billing library can send technical diagnostics to Google when the purchase feature is used. When you buy the full game, the developer receives order information from Google, but no payment details. See the privacy policy for details."
+	},
+	"de": {
+		"faq_privacy_a": "Dashnut sendet keine Spieldaten an den Entwickler. Spieldaten und der Freischaltstatus der Vollversion werden lokal auf deinem Gerät gespeichert. Unter Android kann die Abrechnungsbibliothek von Google Play technische Diagnosedaten an Google senden, wenn du die Kauffunktion nutzt. Kaufst du die Vollversion, erhält der Entwickler von Google Bestellinformationen, aber keine Zahlungsdaten. Einzelheiten findest du in der Datenschutzerklärung."
+	}
+}
