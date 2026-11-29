@@ -1,8 +1,8 @@
-Stand: 13. November 2026
+Stand: 29. November 2026
 
 ## 1. Datenschutz auf einen Blick
 
-Diese Datenschutzerklärung gilt für Dashnut, das Handyspiel für Android über Google Play und die geplante iOS-Version über den App Store, sowie für die offizielle Website. Sie beschreibt die aktuelle App-Version 1.0.
+Diese Datenschutzerklärung gilt für Dashnut, das Handyspiel für Android über Google Play und die geplante iOS-Version über den App Store, sowie für die offizielle Website. Sie beschreibt die aktuelle App-Version 1.0.0.
 
 Du kannst ohne Konto offline spielen. Fortschritt, Rekorde, Wiederholungen deiner persönlichen Bestläufe, Einstellungen und der Freischaltstatus der Vollversion werden auf deinem Gerät gespeichert. Die App übermittelt mir keine personenbezogenen Daten oder Spieldaten, und ich betreibe keinen Server für die App.
 
@@ -37,23 +37,23 @@ Dashnut speichert folgende Daten im privaten Speicherbereich der App auf deinem 
 * Einstellungen wie Sprache, Ton, Sichtbarkeit der Geister und haptisches Feedback.
 * Den Freischaltstatus der Vollversion, einschließlich des Produkts, seines Freischaltzustands, der Quelle der Freischaltung und des Zeitpunkts der letzten Aktualisierung. Diese Daten enthalten keine Zahlungsdaten oder Daten deines Google-Kontos.
 
-Diese lokal gespeicherten Daten verlassen dein Gerät nicht über die App, und ich kann nicht darauf zugreifen. Das Speichern und Auslesen dieser Daten ist unbedingt erforderlich, um dir das von dir gewünschte Spiel bereitzustellen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 des Telekommunikation-Digitale-Dienste-Datenschutz-Gesetzes, kurz TDDDG.
+Dashnut speichert diese Daten lokal auf deinem Gerät und übermittelt sie mir nicht. Ich kann nicht darauf zugreifen. Das Speichern und Auslesen dieser Daten ist unbedingt erforderlich, um dir das von dir gewünschte Spiel bereitzustellen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 des Telekommunikation-Digitale-Dienste-Datenschutz-Gesetzes, kurz TDDDG.
 
 Die aktuelle Version hat keine Benutzerkonten, keine Analyse- oder Trackingfunktionen und keine Analyse-SDKs von Drittanbietern. Die einzige Drittanbieterkomponente in der App, die kommuniziert, ist die in Abschnitt 4 beschriebene Google Play Billing Library unter Android. Der Spielcode selbst stellt keine Netzwerkanfragen.
 
 ### Zurücksetzen, Deinstallieren und Sicherungskopien
 
-„Rekorde löschen“ in den Einstellungen löscht nach deiner Bestätigung deine Rekorde und deinen Fortschritt. Deine Einstellungen und die Freischaltung der Vollversion bleiben erhalten.
+„Lokale Rekorde löschen“ in den Einstellungen löscht deine Bestzeiten, Medaillen, Eicheln, deinen Streckenfortschritt und die gespeicherten Wiederholungen deiner persönlichen Bestläufe, nachdem du mit „Rekorde löschen“ bestätigt hast. Deine Einstellungen und die Freischaltung der Vollversion bleiben erhalten.
 
 Wenn du die App deinstallierst, werden ihre Daten von deinem Gerät gelöscht. Unter Android kannst du eine gekaufte Vollversion über „Käufe wiederherstellen“ in den Einstellungen mit demselben Google-Konto wiederherstellen. Das Löschen der Rekorde entfernt deinen Kauf nicht.
 
-Die Android-Datensicherung ist deaktiviert. Spielstände werden nicht in Android- oder Google-Sicherungen aufgenommen. Dein Fortschritt bleibt daher auf dem Gerät. Der Kauf selbst lässt sich weiterhin über Google Play wiederherstellen.
+Die Android-Cloud-Sicherung ist deaktiviert. Spielstände werden lokal gespeichert, nicht an mich übermittelt und nicht in Android- oder Google-Cloud-Sicherungen aufgenommen. Eine direkte Übertragung zwischen Geräten, die du selbst startest, etwa beim Einrichten eines neuen Handys, kann je nach Gerätehersteller auch App-Daten übertragen. Der Kauf selbst lässt sich weiterhin über Google Play wiederherstellen.
 
 Unter iOS können Gerätesicherungen in iCloud je nach deinen Geräteeinstellungen App-Daten enthalten. Apple verwaltet diese Sicherungen nach eigenen Bedingungen, und ich habe keinen Zugriff darauf. Das Löschen von App-Daten oder das Deinstallieren der App bestimmt nicht, welche Daten in separat verwalteten iCloud-Sicherungen verbleiben.
 
 ### Android-Berechtigungen
 
-Die Android-App deklariert vier Berechtigungen:
+Die Android-App deklariert folgende Berechtigungen für Gerätefunktionen:
 
 * *Vibration*, für optionales haptisches Feedback.
 * *Abrechnung über Google Play*, für den optionalen einmaligen Kauf der Vollversion.
@@ -61,6 +61,8 @@ Die Android-App deklariert vier Berechtigungen:
 * *Zugriff auf den Netzwerkstatus*, für die Abrechnung über Google Play und deren technische Diagnosedaten.
 
 Die Google Play Billing Library fügt die letzten drei Berechtigungen hinzu.
+
+Eine AndroidX-Bibliothek fügt außerdem automatisch eine technische Berechtigung für interne App-Nachrichten hinzu, die andere Apps daran hindert, solche Nachrichten an die App zu senden, und keinen Zugriff auf Daten oder Gerätefunktionen gewährt.
 
 Die App greift nicht auf deinen Standort, deine Kontakte, deine Kamera, dein Mikrofon, deine Fotos oder deine Werbe-ID zu. Ihre Abhängigkeiten enthalten Komponenten der Google Play-Dienste, darunter eine Standortbibliothek. Die App deklariert jedoch keine Standortberechtigung und greift nicht auf den Standort zu.
 
@@ -133,7 +135,7 @@ Cloudflare stellt die Website bereit und bietet Sicherheitsfunktionen. Beim Besu
 
 Diese Verarbeitung dient der sicheren Bereitstellung der Website und hilft dabei, Fehler zu erkennen und zu beheben. Fehler- und Anfrageprotokolle unterstützen den Betrieb und die Fehlerbehebung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, gestützt auf mein berechtigtes Interesse am Betrieb einer sicheren, zuverlässigen Website.
 
-Protokolle werden nach den jeweils geltenden Löschregeln von Cloudflare nur so lange aufbewahrt, wie es für diese Zwecke erforderlich ist.
+Die Cloudflare Workers Logs der Website werden höchstens sieben Tage gespeichert und anschließend automatisch gelöscht.
 
 Die Website verwendet keine Analysefunktionen und kein Werbetracking. Schriftarten werden von der Website selbst bereitgestellt.
 
@@ -195,9 +197,9 @@ Ich bewahre die Korrespondenz auf, bis dein Anliegen erledigt ist und die Nachri
 
 Bei erfolgreicher Zustellung des Formulars werden die Nachrichten-ID und das Thema in Betriebsprotokollen erfasst.
 
-Wenn der Versand fehlschlägt, werden der vollständig übermittelte Name, die E-Mail-Adresse, das Thema und die vollständige Nachricht in Cloudflare Workers Logs aufgezeichnet. Dies hilft dabei, Zustellungsfehler zu untersuchen und dein Anliegen wiederherzustellen.
+Wenn der Versand fehlschlägt, werden nur ein technischer Fehlercode und eine technische Vorgangskennung in Cloudflare Workers Logs aufgezeichnet, um den Zustellungsfehler zu untersuchen. Dein Name, deine E-Mail-Adresse, das Thema und deine Nachricht werden nicht protokolliert, und die fehlgeschlagene Nachricht wird nicht gespeichert. Du wirst gebeten, sie erneut zu senden oder eine E-Mail zu schreiben.
 
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, gestützt auf mein berechtigtes Interesse an einer zuverlässigen Zustellung und der Behebung von Fehlern. Diese Protokolle werden nach den jeweils geltenden Löschregeln von Cloudflare nur so lange aufbewahrt, wie es für die Fehlerbehebung und Wiederherstellung erforderlich ist. Ihre Aufbewahrung erfolgt unabhängig von der Aufbewahrung der Korrespondenz in meinem Postfach.
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, gestützt auf mein berechtigtes Interesse an einer zuverlässigen Zustellung und der Behebung von Fehlern. Diese Protokolle werden höchstens sieben Tage gespeichert und anschließend automatisch gelöscht. Ihre Aufbewahrung erfolgt unabhängig von der Aufbewahrung der Korrespondenz in meinem Postfach.
 
 ## 8. Deine Datenschutzrechte
 
@@ -251,7 +253,7 @@ Käufe unter Android werden über Google Play abgewickelt. Dabei gelten die Fami
 
 Die Website verwendet HTTPS/TLS, um Daten während der Übertragung zu schützen.
 
-Lokal gespeicherte Spieldaten bleiben auf deinem Gerät. Der in Abschnitt 4 beschriebene Austausch von Abrechnungsdaten und die dort beschriebenen technischen Diagnosedaten gehen an Google.
+Lokal gespeicherte Spieldaten werden auf deinem Gerät gespeichert und nicht an mich übermittelt. Der in Abschnitt 4 beschriebene Austausch von Abrechnungsdaten und die dort beschriebenen technischen Diagnosedaten gehen an Google.
 
 ## 10. Änderungen dieser Datenschutzerklärung
 

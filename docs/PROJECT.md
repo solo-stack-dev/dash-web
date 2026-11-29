@@ -27,13 +27,15 @@ Taken from the game, so the site feels like the title screen: the mill at golden
 
 All visitor facing text is generated with `gpt-6.1-sol` (see [AGENTS.md](../AGENTS.md)). Prompts should ask for:
 
-- **English** as the base language and a natural **German** adaptation (du form). German uses the game's own terms: „Strecke“ (course), „Einstellungen“, „Rekorde löschen“.
+- **English** as the base language and a natural **German** adaptation (du form). German uses the game's own terms: „Strecke“ (course), „Einstellungen“, „Lokale Rekorde löschen“ (the Settings entry; its confirmation button is „Rekorde löschen“).
 - Playful, warm and confident, short and concrete like a good store listing. No marketing clichés, no emoji, at most a couple of exclamation marks.
 - Natural phrasing **without hyphens or dashes** as punctuation.
-- **No invented facts.** Only what [copy/FACTS.md](copy/FACTS.md) states. In particular: no release dates, no prices (Google Play shows them), "no ads" only for the current version (1.0 has no ads), no download numbers, no languages beyond EN/DE.
+- **No invented facts.** Only what [copy/FACTS.md](copy/FACTS.md) states. In particular: no release dates, no prices (Google Play shows them), "no ads" only for the current version (1.0.0 has no ads), no download numbers, no game languages beyond the twelve in the fact sheet (the site itself is EN/DE). No absolute privacy claims ("collects no personal data", "stays only on the device").
 - Proper nouns stay unchanged in every language: Dashnut, The Mill, The Kitewoods, Frostwell Ruins, Bloomworks, Sunbanner Citadel, Find your feet, Prism.
 
 Copy files: `docs/copy/site-*` (UI strings → `messages/`), `impressum-*`, `privacy-en-*`, `privacy-de-*` (→ `src/content/legal/`).
+
+The privacy prompts revise the published text instead of writing a new one: they embed the last outputs (`{{PRIVACY_EN}}`, `{{PRIVACY_DE}}`) and list the passages to change under "Revision". For a new change, update the facts, replace that list, run `pnpm copy privacy-en md` and then `pnpm copy privacy-de md`, diff each output against `src/content/legal/` for dropped or changed clauses, then copy the outputs there.
 
 ## Screenshots
 

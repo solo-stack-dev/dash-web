@@ -26,9 +26,17 @@ export const sendContact = form(ContactSchema, async ({ website, turnstile, ...m
 	try {
 		await deliverContactMessage(message);
 	} catch (cause) {
-		// Logged in full so a failed mail does not lose the message.
-		console.error('Contact mail failed', { cause, topic: message.topic, name: message.name, email: message.email, message: message.message });
+		// Privacy policy: a failed mail logs a technical error code and an operation id, never the name, email, topic or
+		// message (nor the error's own text, which may quote an address). The visitor is asked to send again or to email.
+		console.error('Contact mail failed', { operationId: crypto.randomUUID(), code: errorCode(cause) });
 		error(503, 'Contact form unavailable');
 	}
 	return { sent: true } as const;
 });
+
+/** The `code` of an Email Sending error (`E_…`), else the error's class name: no free text. */
+function errorCode(cause: unknown): string {
+	if (!(cause instanceof Error)) return 'unknown';
+	const code: unknown = (cause as Error & { code?: unknown }).code;
+	return typeof code === 'string' && /^\w{1,64}$/.test(code) ? code : cause.name;
+}

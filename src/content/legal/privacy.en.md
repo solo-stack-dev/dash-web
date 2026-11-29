@@ -1,8 +1,8 @@
-Last updated: 13 November 2026
+Last updated: 29 November 2026
 
 ## 1. Privacy at a glance
 
-This policy covers Dashnut, the mobile game for Android via Google Play and the planned iOS version via the App Store, and its official website. It describes the current app version 1.0.
+This policy covers Dashnut, the mobile game for Android via Google Play and the planned iOS version via the App Store, and its official website. It describes the current app version 1.0.0.
 
 You can play offline without an account. Progress, records, personal best replays, settings and the full game unlock status are saved on your device. The app does not send personal data or gameplay data to me, and I run no server for the app.
 
@@ -37,23 +37,23 @@ Dashnut stores the following in the app’s private storage on your device:
 * Settings, such as language, sound, ghost visibility and haptic feedback.
 * The full game unlock status, including the product, whether it is unlocked, its source and the time of the last update. This contains no payment data or Google account data.
 
-This locally saved data does not leave your device through the app, and I cannot access it. Storing and accessing it is strictly necessary to provide the game you requested, under section 25(2) no. 2 of the German Telecommunications Digital Services Data Protection Act, or TDDDG.
+Dashnut stores this data locally on your device and does not send it to me. I cannot access it. Storing and accessing it is strictly necessary to provide the game you requested, under section 25(2) no. 2 of the German Telecommunications Digital Services Data Protection Act, or TDDDG.
 
 The current version has no user accounts, analytics or tracking, and no third party SDKs for analytics. The only third party component in the app that communicates is the Google Play Billing Library on Android, described in section 4. The game code itself makes no network requests.
 
 ### Resetting, uninstalling and backups
 
-“Reset records” in Settings deletes your records and progress after confirmation. It keeps your settings and the full game unlock.
+“Reset local records” in Settings deletes your best times, medals, acorns, course progress and saved replays of your personal best runs after you confirm with “Reset records”. It keeps your settings and the full game unlock.
 
 Uninstalling the app deletes its data from your device. On Android, you can restore a purchased full game through “Restore purchases” in Settings using the same Google account. Resetting records does not remove your purchase.
 
-Android backup is disabled. Saves are not included in Android or Google backups, so your progress stays on the device. The purchase itself remains restorable through Google Play.
+Android cloud backup is disabled. Saves are stored locally, are not sent to me and are not included in Android or Google cloud backups. A direct transfer between devices that you start, for example when setting up a new phone, may carry app data over, depending on the device manufacturer. The purchase itself remains restorable through Google Play.
 
 On iOS, depending on your device settings, iCloud device backups may include app data. Apple handles those backups under its own terms, and I have no access to them. Deleting app data or uninstalling the app does not determine what remains in separately managed iCloud backups.
 
 ### Android permissions
 
-The Android app declares four permissions:
+The Android app declares the following permissions concerning device features:
 
 * *Vibration*, for optional haptic feedback.
 * *Google Play billing*, for the optional one time full game purchase.
@@ -61,6 +61,8 @@ The Android app declares four permissions:
 * *Network status access*, for Google Play billing and its technical diagnostics.
 
 The Google Play Billing Library adds the last three permissions.
+
+An AndroidX library also automatically adds a technical permission for internal app messages, which prevents other apps from sending those messages to the app and grants no access to data or device functions.
 
 The app does not access your location, contacts, camera, microphone, photos or advertising ID. Its dependencies include Google Play services components, including a location library, but the app declares no location permission and does not access location.
 
@@ -133,7 +135,7 @@ Cloudflare delivers the website and provides security functions. Visiting the we
 
 This processing delivers the website securely and helps identify and fix errors. Error and request logs support operation and troubleshooting. The legal basis is Article 6(1)(f) GDPR, based on my legitimate interest in operating a secure, reliable website.
 
-Logs are retained only as long as needed for these purposes under Cloudflare’s applicable deletion rules.
+The website’s Cloudflare Workers Logs are stored for at most seven days and then deleted automatically.
 
 The website uses no analytics or advertising tracking. Fonts are served from the website itself.
 
@@ -195,9 +197,9 @@ I retain correspondence until your request is resolved and the messages are no l
 
 Successful form delivery records the message ID and topic in operational logs.
 
-If sending fails, the full submitted name, email address, topic and message are recorded in Cloudflare Workers Logs. This helps diagnose delivery errors and recover your request.
+If sending fails, only a technical error code and a technical operation ID are recorded in Cloudflare Workers Logs to diagnose the delivery error. Your name, email address, topic and message are not logged, and the failed message is not stored. You are asked to send it again or write an email.
 
-The legal basis is Article 6(1)(f) GDPR, based on my legitimate interest in reliable delivery and resolving failures. These logs are kept only as long as necessary for troubleshooting and recovery under Cloudflare’s applicable deletion rules. Their retention is separate from the retention of correspondence in my mailbox.
+The legal basis is Article 6(1)(f) GDPR, based on my legitimate interest in reliable delivery and resolving failures. These logs are stored for at most seven days and then deleted automatically. Their retention is separate from the retention of correspondence in my mailbox.
 
 ## 8. Your privacy rights
 
@@ -251,7 +253,7 @@ Android purchases are handled through Google Play. Google Play’s family and pa
 
 The website uses HTTPS/TLS to protect data during transmission.
 
-Locally saved gameplay data stays on your device. The billing exchanges and technical diagnostics described in section 4 go to Google.
+Locally saved gameplay data is stored on your device and is not sent to me. The billing exchanges and technical diagnostics described in section 4 go to Google.
 
 ## 10. Changes to this policy
 

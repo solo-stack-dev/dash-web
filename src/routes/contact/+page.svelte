@@ -130,9 +130,7 @@
 
 <Seo title={m.contact_meta_title()} description={m.contact_meta_description()} path="/contact" />
 
-<svelte:head>
-	<link rel="preconnect" href="https://challenges.cloudflare.com" />
-</svelte:head>
+<!-- No preconnect to challenges.cloudflare.com: nothing may reach Cloudflare Turnstile before the first touch of the form (privacy policy). -->
 
 {#snippet fieldError(id: string, show: boolean, text: string)}
 	<p {id} class="error" aria-live="polite">

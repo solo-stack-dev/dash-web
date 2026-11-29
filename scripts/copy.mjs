@@ -17,8 +17,10 @@ if (!facts) throw new Error('docs/copy/FACTS.md has no ```text block');
 
 const prompt = readFileSync(new URL(`${name}-prompt.md`, dir), 'utf8')
 	.replaceAll('{{FACTS}}', facts)
-	// A translation prompt embeds the finished English text it translates
-	.replace('{{PRIVACY_EN}}', () => readFileSync(new URL('privacy-en-output.md', dir), 'utf8').trim());
+	// The privacy prompts embed the published texts (the outputs, copied to src/content/legal/): the English one revises its
+	// own last output, the translation gets the finished English text and the German text it revises
+	.replace('{{PRIVACY_EN}}', () => readFileSync(new URL('privacy-en-output.md', dir), 'utf8').trim())
+	.replace('{{PRIVACY_DE}}', () => readFileSync(new URL('privacy-de-output.md', dir), 'utf8').trim());
 const last = join(tmpdir(), `copy-${name}-${Date.now()}.txt`);
 
 // Prompt via stdin: Windows command lines are too short for the longer prompts

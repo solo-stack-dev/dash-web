@@ -1,0 +1,14 @@
+{
+	"en": {
+		"privacy_meta_description": "Learn what data Dashnut, Google Play and this website process, what it is used for and which rights you have.",
+		"faq_privacy_a": "Dashnut sends no game data to the developer. Game data and full game unlock status are stored locally on your device. On Android, the Google Play billing library can send technical diagnostics to Google. When you buy the full game, the developer receives order information from Google, but no payment details. See the privacy policy for details.",
+		"contact_email_hint": "So I can reply to you.",
+		"faq_language_a": "Dashnut has twelve languages: English, German, Spanish, French, Italian, Brazilian Portuguese, Polish, Turkish, Russian, Japanese, Korean and Simplified Chinese. You can change the language in Settings."
+	},
+	"de": {
+		"privacy_meta_description": "Erfahre, welche Daten Dashnut, Google Play und diese Website verarbeiten, wofür sie genutzt werden und welche Rechte du hast.",
+		"faq_privacy_a": "Dashnut sendet keine Spieldaten an den Entwickler. Spieldaten und der Freischaltstatus der Vollversion werden lokal auf deinem Gerät gespeichert. Unter Android kann die Abrechnungsbibliothek von Google Play technische Diagnosedaten an Google senden. Kaufst du die Vollversion, erhält der Entwickler von Google Bestellinformationen, aber keine Zahlungsdaten. Einzelheiten findest du in der Datenschutzerklärung.",
+		"contact_email_hint": "Damit ich dir per E-Mail antworten kann.",
+		"faq_language_a": "Du kannst zwischen zwölf Sprachen wählen: Englisch, Deutsch, Spanisch, Französisch, Italienisch, brasilianisches Portugiesisch, Polnisch, Türkisch, Russisch, Japanisch, Koreanisch und vereinfachtes Chinesisch. Die Sprache änderst du in den Einstellungen."
+	}
+}
