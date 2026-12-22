@@ -40,15 +40,15 @@
 				href={mailto}
 				class="mt-6 inline-flex items-center gap-3 rounded-2xl bg-gold px-5 py-3 text-lg font-extrabold break-all text-bark shadow-glow transition-transform hover:-translate-y-0.5"
 			>
-				<svg viewBox="0 0 24 24" class="size-6 flex-none" aria-hidden="true"
-					><path
+				<svg viewBox="0 0 24 24" class="size-6 flex-none" aria-hidden="true">
+					<path
 						d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zM3.5 6l8.5 7 8.5-7"
 						fill="none"
 						stroke="currentColor"
 						stroke-width="2"
 						stroke-linejoin="round"
-					/></svg
-				>
+					/>
+				</svg>
 				{CONTACT_EMAIL}
 			</a>
 			<p class="mt-5 leading-relaxed text-parchment">
@@ -70,8 +70,9 @@
 					<p class="px-5 pb-5 leading-relaxed text-parchment sm:px-6 sm:pb-6">
 						{item.a}
 						{#if item.id === 'privacy'}
-							<a href={localizeHref('/privacy')} class="ml-1 font-bold text-cream underline decoration-amber decoration-2 underline-offset-4">{m.site_footer_privacy()}</a
-							>
+							<a href={localizeHref('/privacy')} class="ml-1 font-bold text-cream underline decoration-amber decoration-2 underline-offset-4">
+								{m.site_footer_privacy()}
+							</a>
 						{/if}
 					</p>
 				</details>

@@ -8,7 +8,7 @@ SvelteKit 3 + Svelte 5 on Cloudflare Workers (fully prerendered), Tailwind CSS 4
 
 ## Getting started
 
-Requires Node `>=24.18` and pnpm.
+Requires Node `>=26.15.1` and pnpm.
 
 ```sh
 pnpm install
@@ -21,7 +21,7 @@ pnpm dev
 | `pnpm check`                | Type check (also regenerates Worker types)                       |
 | `pnpm lint` / `pnpm format` | oxlint / oxfmt                                                   |
 | `pnpm build`                | Production build                                                 |
-| `pnpm preview`              | Build and run the Worker locally with `wrangler dev`             |
+| `pnpm preview`              | Build and run the Worker locally (`workerd`)                     |
 | `pnpm copy <name>`          | Generate copy with gpt-6.1-sol from `docs/copy/<name>-prompt.md` |
 | `pnpm screens`              | Encode the selected game screenshots and the OG image            |
 

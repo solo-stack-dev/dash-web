@@ -5,13 +5,13 @@ import type { ContactMessage } from './schema.ts';
 
 /**
  * Same sender as the contact form of solo-stack.dev: the domain is onboarded to Cloudflare Email Sending in the same account.
- * Pinned by `allowed_sender_addresses` of `CONTACT_MAIL` (`wrangler.jsonc`).
+ * Pinned by `allowedSenderAddresses` of `CONTACT_MAIL` (`cloudflare.config.ts`).
  */
 const FROM = { email: 'contact@solo-stack.dev', name: `${GAME_NAME} Contact` } as const;
 
 /**
  * The public contact address (`CONTACT_EMAIL`); Email Routing (dashboard) forwards it to the owner's private inbox, which thus
- * stays out of this public repo. Must match the binding's `destination_address`.
+ * stays out of this public repo. Must match the binding's `destinationAddress`.
  */
 const TO = CONTACT_EMAIL;
 

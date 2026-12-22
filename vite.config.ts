@@ -15,18 +15,6 @@ const origins: Record<string, string> = {
 	production: 'https://dashnut.app'
 };
 
-// SvelteKit loads this config again for its later build steps in the same process, and those loads see `mode` as
-// 'production' even under `--mode staging`. The first load (the CLI's real mode) wins and is kept for the later ones.
-const buildMode = (mode: string) => (process.env.DASHNUT_BUILD_MODE ??= mode);
-
-// adapter-cloudflare resolves the Wrangler environment at build time (from CLOUDFLARE_ENV) and writes it into the deploy
-// config, so `wrangler deploy --env <env>` only accepts a build made for that environment. The staging and production
-// modes build for their environment; `dev`, `preview` and `analyze` use the top-level config. CLOUDFLARE_ENV is set
-// here, not in `.env.<mode>`, because every key in those files is uploaded as a Worker secret.
-function selectWorkerEnvironment(mode: string) {
-	if (mode in origins) process.env.CLOUDFLARE_ENV ??= mode;
-}
-
 // enhanced-img encodes AVIF + WebP + a fallback, and the fallback is PNG for every image with alpha (JPEG otherwise):
 // files no browser fetches, since every supported browser takes WebP. Appending `format=avif;webp` to every enhanced
 // import (an explicit `format` wins over the plugin's defaults) makes WebP the `<img>` fallback. `<enhanced:img src="…">`
@@ -46,7 +34,6 @@ function enhancedImagesWithoutLegacyFallback(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-	selectWorkerEnvironment(buildMode(mode));
 	return {
 		build: {
 			rolldownOptions: {
@@ -54,6 +41,8 @@ export default defineConfig(({ mode }) => {
 				plugins: mode === 'analyze' ? [bundleAnalyzerPlugin({ format: 'md' /* or 'json' */ })] : []
 			}
 		},
+		// Server source maps are uploaded with the Worker, so stack traces in the logs are remapped
+		environments: { ssr: { build: { sourcemap: true } } },
 		plugins: [
 			enhancedImagesWithoutLegacyFallback(),
 			enhancedImages(),
@@ -68,8 +57,7 @@ export default defineConfig(({ mode }) => {
 				adapter: adapter(),
 				extensions: ['.svelte', '.md'],
 				experimental: { remoteFunctions: true },
-				paths: { origin: origins[buildMode(mode)] },
-				inspector: true
+				paths: { origin: origins[mode] }
 			}),
 
 			// Options (strategy, outdir, …) live in project.inlang/paraglide.config.ts, shared with the CLI

@@ -245,9 +245,9 @@
 				<p class="error" role="alert">
 					{#if failed}{m.contact_error_failed()} {@render emailLink()}{/if}
 				</p>
-				<noscript
-					><p class="leading-relaxed text-parchment">{m.contact_noscript()} <a href={mailto} class="font-bold text-cream underline">{CONTACT_EMAIL}</a></p></noscript
-				>
+				<noscript>
+					<p class="leading-relaxed text-parchment">{m.contact_noscript()} <a href={mailto} class="font-bold text-cream underline">{CONTACT_EMAIL}</a></p>
+				</noscript>
 			</form>
 		{/if}
 	</section>

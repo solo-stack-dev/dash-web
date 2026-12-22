@@ -43,7 +43,7 @@ Captured from the real game with Godot 4.7.2 at 2560×1440 (content scale 1280×
 
 ## Open items (owner)
 
-- **Domain**: `dashnut.app` (production) and `staging.dashnut.app`, set in `vite.config.ts` (`origins`) and `wrangler.jsonc` (`routes`).
+- **Domain**: `dashnut.app` (production) and `staging.dashnut.app`, set in `vite.config.ts` (`origins`) and `cloudflare.config.ts` (`targets`).
 - **Store URLs**: `src/lib/site.ts` → `STORE_URLS`; then replace the generic badges with the official Google Play / App Store badge artwork.
 - **Contact form**: built at `/contact` (second contact channel next to email, no phone on the site). Secret `TURNSTILE_SECRET_KEY` in `.env.staging` / `.env.production` (site key in `src/lib/contact/turnstile.ts`). The imprint and both privacy policies cover the form. Decision, completed checklist and disclosure sources: [LEGAL-CONTACT.md](LEGAL-CONTACT.md).
 - **USt-IdNr.**: replace „beantragt“ in the imprint once it is assigned (regenerate with the impressum prompt).

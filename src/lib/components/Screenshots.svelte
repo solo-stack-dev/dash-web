@@ -58,14 +58,14 @@
 
 	<div class="container-page mt-6 flex justify-end gap-2 sm:mt-8">
 		<button type="button" class="arrow" onclick={() => step(-1)} disabled={atStart} aria-label={m.home_shots_prev()}>
-			<svg viewBox="0 0 24 24" class="size-5" aria-hidden="true"
-				><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg
-			>
+			<svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
+				<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+			</svg>
 		</button>
 		<button type="button" class="arrow" onclick={() => step(1)} disabled={atEnd} aria-label={m.home_shots_next()}>
-			<svg viewBox="0 0 24 24" class="size-5" aria-hidden="true"
-				><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg
-			>
+			<svg viewBox="0 0 24 24" class="size-5" aria-hidden="true">
+				<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+			</svg>
 		</button>
 	</div>
 </div>
