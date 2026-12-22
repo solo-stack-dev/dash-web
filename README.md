@@ -23,7 +23,6 @@ pnpm dev
 | `pnpm build`                | Production build                                                 |
 | `pnpm preview`              | Build and run the Worker locally (`workerd`)                     |
 | `pnpm copy <name>`          | Generate copy with gpt-6.1-sol from `docs/copy/<name>-prompt.md` |
-| `pnpm screens`              | Encode the selected game screenshots and the OG image            |
 
 ## Before launch
 
@@ -31,7 +30,7 @@ pnpm dev
 
 ## Docs
 
-- [docs/PROJECT.md](docs/PROJECT.md): pages, copy rules, screenshots, open items
+- [docs/PROJECT.md](docs/PROJECT.md): pages, homepage structure, copy rules, art and clips, open items
 - [AGENTS.md](AGENTS.md): rules for AI coding agents working in this repo
 
 ## License

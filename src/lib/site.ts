@@ -19,8 +19,8 @@ export const STORE_URLS: { googlePlay: string | null; appStore: string | null } 
 	appStore: null
 };
 
-/** Number of courses per world (course_catalog.gd in the game repo) */
-export const COURSES_PER_WORLD = 8;
+/** Link preview (static/og.jpg, 1200×630), built by scripts/landing-art.mjs */
+export const OG_IMAGE = '/og.jpg';
 
 /** Year shown in the copyright line: the build year, so a yearly rebuild keeps it current */
 export const COPYRIGHT_YEAR = new Date().getFullYear();

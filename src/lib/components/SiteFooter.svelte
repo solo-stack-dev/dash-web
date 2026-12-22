@@ -3,6 +3,7 @@
 	Footer: legal, support and contact links (reachable from every page, as the stores and § 5 DDG require), copyright.
 -->
 <script lang="ts">
+	import { page } from '$app/state';
 	import appIcon from '#lib/assets/app-icon.webp?w=96;192&enhanced';
 	import { m } from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
@@ -11,7 +12,8 @@
 	const href = (path: string) => localizeHref(path);
 </script>
 
-<footer class="footer mt-24 border-t border-plank/80">
+<!-- The homepage ends in a painting that sinks into the footer, so no gap or edge there -->
+<footer class={['footer', page.route.id !== '/' && 'mt-24 border-t border-plank/80']}>
 	<div class="container-page flex flex-col gap-8 py-12 sm:flex-row sm:items-center sm:justify-between">
 		<div class="flex items-center gap-3">
 			<enhanced:img src={appIcon} alt="" sizes="44px" class="size-11 rounded-xl ring-1 ring-gold/30" />

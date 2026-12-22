@@ -37,3 +37,6 @@ worker-configuration.d.ts
 
 # Raw 2560×1440 game captures (~100 MB): regenerate with the capture script, see docs/PROJECT.md#screenshots
 /docs/screens/raw/**/*.png
+
+# Unused alternates of the landing paintings (~12 MB); the chosen versions are committed
+/docs/art/landing/*-alt.png

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repo is the official website of **Dashnut**, the mobile game in `D:\repos\dash` (Godot, separate repo). The site is the game's home for Google Play and the App Store: a landing page with store style screenshots, a support page, the privacy policy and the imprint. Read [docs/PROJECT.md](docs/PROJECT.md) before changing pages or copy.
+This repo is the official website of **Dashnut**, the mobile game in `D:\repos\dash` (Godot, separate repo). The site is the game's home for Google Play and the App Store: a landing page with a playable sprint and gameplay from all five worlds, a support page, the privacy policy and the imprint. Read [docs/PROJECT.md](docs/PROJECT.md) before changing pages or copy.
 
 ## Hard rule: public text comes from `gpt-6.1-sol`
 
@@ -21,14 +21,18 @@ SvelteKit 3 + Svelte 5 (runes, experimental `async`) on Cloudflare Workers, ever
 - Import from `src/lib` via the `#lib/*` subpath import (see `package.json` `imports`).
 - UI strings go through Paraglide messages in `messages/{locale}.json`; `src/lib/paraglide` is generated, never edit it. Game proper nouns (world and course names, "Dashnut") stay in code.
 - Game facts and publisher details live in `src/lib/site.ts`; store URLs there switch the "coming soon" badges to links.
-- **Performance is a feature.** Images through enhanced-img (AVIF/WebP), animations cheap and paused under `prefers-reduced-motion`. Ask before adding a heavy dependency.
+- **Performance is a feature.** Images through enhanced-img (AVIF/WebP), animations cheap and paused under `prefers-reduced-motion`, every loop stoppable with `MotionToggle`. Ask before adding a heavy dependency.
 - pnpm only. New packages are subject to a 5 day minimum release age (`pnpm-workspace.yaml`).
 - Install packages only via `sfw pnpm …` (e.g. `sfw pnpm add -D foo`).
 - Format and lint with oxfmt/oxlint (tabs, single quotes, width 170). Tailwind arbitrary values (`w-[13px]`) are a lint error: add a theme token or use scoped CSS.
 
-## Screenshots
+## Art and clips
 
-Gameplay screenshots are captured from the game with Godot (see [docs/PROJECT.md](docs/PROJECT.md#screenshots)). Raw 2560×1440 PNGs go to `docs/screens/raw/`, `pnpm screens` encodes the selection into `src/lib/screens/` plus `static/og.jpg`.
+Generated assets are never edited by hand; rerun the script (details in [docs/PROJECT.md](docs/PROJECT.md)):
+
+- `node scripts/landing-art.mjs`: hero, finale and character paintings (`docs/art/landing/`) → `src/lib/assets/landing/` plus `static/og.jpg`
+- `node scripts/game-art.mjs`: sprites, course paintings and medals from the game repo → `src/lib/assets/{sprint,courses,sprites}/`
+- `node scripts/clips.mjs`: recorded gameplay frames → `src/lib/assets/clips/`
 
 ## Commands
 

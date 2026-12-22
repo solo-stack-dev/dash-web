@@ -26,8 +26,7 @@
 		"pkg:upgrade": "sfw pnpm update --interactive --latest",
 		"gen": "cf workers types",
 		"paraglide:compile": "paraglide-js compile --project ./project.inlang --silent",
-		"copy": "node scripts/copy.mjs",
-		"screens": "node scripts/screens.mjs"
+		"copy": "node scripts/copy.mjs"
 	},
 	"devDependencies": {
 		"@inlang/paraglide-js": "^3.5.1",

@@ -9,6 +9,7 @@
 	import type { Snippet } from 'svelte';
 	import { getLocale, type Locale } from '#lib/paraglide/runtime.js';
 	import { GAME_NAME } from '#lib/site.ts';
+	import PageBanner from './PageBanner.svelte';
 	import Seo from './Seo.svelte';
 
 	let {
@@ -37,9 +38,9 @@
 	<meta name="robots" content="noindex, follow" />
 </svelte:head>
 
-<article class="container-page max-w-3xl pt-10 pb-8 sm:pt-16">
-	<h1 class="text-gilded text-section leading-none sm:text-6xl">{title}</h1>
-	<div class="legal-text mt-10" lang={locale}>
+<article>
+	<PageBanner {title} />
+	<div class="legal-text container-page max-w-3xl pt-4 pb-8" lang={locale}>
 		{@render children()}
 	</div>
 </article>

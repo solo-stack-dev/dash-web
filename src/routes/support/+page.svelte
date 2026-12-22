@@ -3,7 +3,8 @@
 	<details> (works without JS, searchable with Ctrl+F in Chromium).
 -->
 <script lang="ts">
-	import squirrel from '#lib/assets/sprites/squirrel-finished.webp?enhanced';
+	import squirrel from '#lib/assets/landing/squirrel-peek.webp?w=240;480&enhanced';
+	import PageBanner from '#lib/components/PageBanner.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
@@ -27,19 +28,15 @@
 
 <Seo title={m.support_meta_title()} description={m.support_meta_description()} path="/support" />
 
-<div class="container-page max-w-4xl pt-10 sm:pt-16">
-	<h1 class="text-gilded text-6xl leading-none sm:text-7xl">{m.support_title()}</h1>
-	<p class="mt-5 max-w-2xl text-lg leading-relaxed text-parchment">{m.support_intro()}</p>
+<PageBanner title={m.support_title()} intro={m.support_intro()} width="max-w-4xl" />
 
-	<section class="contact relative mt-10 overflow-hidden rounded-card p-6 plank sm:p-8">
-		<enhanced:img src={squirrel} alt="" class="squirrel pointer-events-none absolute hidden sm:block" />
-		<div class="relative max-w-xl">
+<div class="container-page max-w-4xl">
+	<section class="contact relative mt-20 rounded-card p-6 plank sm:mt-14 sm:p-8">
+		<enhanced:img src={squirrel} alt="" sizes="(min-width: 640px) 208px, 136px" class="squirrel" />
+		<div class="max-w-xl">
 			<h2 class="text-3xl text-cream sm:text-4xl">{m.support_contact_heading()}</h2>
 			<p class="mt-3 leading-relaxed text-parchment">{m.support_contact_text()}</p>
-			<a
-				href={mailto}
-				class="mt-6 inline-flex items-center gap-3 rounded-2xl bg-gold px-5 py-3 text-lg font-extrabold break-all text-bark shadow-glow transition-transform hover:-translate-y-0.5"
-			>
+			<a href={mailto} class="mail mt-6 btn-gold">
 				<svg viewBox="0 0 24 24" class="size-6 flex-none" aria-hidden="true">
 					<path
 						d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zM3.5 6l8.5 7 8.5-7"
@@ -88,12 +85,26 @@
 			var(--color-walnut);
 	}
 
-	.squirrel {
-		right: -1rem;
-		bottom: -1.5rem;
-		width: 15rem;
+	/* Looks over the edge of the card: the paws end where the plank begins */
+	.contact :global(.squirrel) {
+		position: absolute;
+		right: 1.5rem;
+		bottom: calc(100% - 1px);
+		width: 8.5rem;
 		height: auto;
-		opacity: 0.95;
+		pointer-events: none;
+	}
+
+	@media (width >= 40rem) {
+		.contact :global(.squirrel) {
+			right: 3rem;
+			width: 13rem;
+		}
+	}
+
+	.mail {
+		--btn-size: clamp(1rem, 4.8vw, 1.4rem);
+		padding-inline: 1.25rem;
 	}
 
 	summary::-webkit-details-marker {

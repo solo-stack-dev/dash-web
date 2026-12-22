@@ -10,6 +10,7 @@
 	import { sendContact } from '#lib/contact/contact.remote.ts';
 	import { CONTACT_LIMITS, CONTACT_TOPICS, ContactSchema, type ContactTopic } from '#lib/contact/schema.ts';
 	import TurnstileWidget from '#lib/contact/TurnstileWidget.svelte';
+	import PageBanner from '#lib/components/PageBanner.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
@@ -142,11 +143,10 @@
 	<a href={mailto} class="font-bold break-all text-cream underline decoration-amber decoration-2 underline-offset-4">{CONTACT_EMAIL}</a>
 {/snippet}
 
-<div class="container-page max-w-3xl pt-10 sm:pt-16">
-	<h1 class="text-gilded text-6xl leading-none sm:text-7xl">{m.contact_title()}</h1>
-	<p class="mt-5 max-w-2xl text-lg leading-relaxed text-parchment">{m.contact_intro()}</p>
+<PageBanner title={m.contact_title()} intro={m.contact_intro()} />
 
-	<section class="card relative mt-10 rounded-card p-6 plank sm:p-8">
+<div class="container-page max-w-3xl">
+	<section class="card relative rounded-card p-6 plank sm:p-8">
 		{#if sent}
 			<div class="grid justify-items-start gap-4 py-6">
 				<h2 bind:this={successHeading} tabindex="-1" aria-describedby="contact-sent-body" class="text-4xl text-cream focus:outline-none sm:text-5xl">
@@ -229,11 +229,7 @@
 				</div>
 
 				<div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-					<button
-						type="submit"
-						class="inline-flex items-center rounded-2xl bg-gold px-6 py-3 text-lg font-extrabold text-bark shadow-glow transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-70"
-						disabled={contact.pending > 0}
-					>
+					<button type="submit" class="btn-gold" disabled={contact.pending > 0}>
 						{contact.pending > 0 ? m.contact_sending() : m.contact_submit()}
 					</button>
 					<p class="max-w-sm text-sm leading-relaxed text-dust">
